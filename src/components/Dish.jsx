@@ -9,7 +9,7 @@ function Dish({ dish }) {
   const detailsRef = useRef(null);
 
   // Putanja slike — sada iz public/
-  const imagePath = `/Id${dish.id}a.png`;
+  const imagePath = `/ld${dish.id}a.png`;
 
   // Provera da li slika postoji
   const imageExists = (() => {
