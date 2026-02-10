@@ -1,0 +1,74 @@
+.card {
+  background: transparent;
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid #e5e5e5;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  text-align: center;
+  align-self: start;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  background: rgba(0, 0, 0, 0.371);
+}
+
+/* Slika */
+.imageWrapper {
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 10px auto;
+}
+
+.image,
+.placeholder {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.card:hover .image,
+.card:hover .placeholder {
+  scale: 1.05;
+}
+
+
+/* Placeholder gradient */
+.placeholder {
+  background: radial-gradient(circle, #ffe8a3, #ffb347, #ff7e5f);
+}
+
+/* Naslov i kategorija */
+.title {
+  margin: 10px 0 4px 0;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.category {
+  margin: 0;
+  font-style: italic;
+  font-weight: 600;
+  color: #00A67D;
+}
+
+/* Expandable deo */
+.details {
+  overflow: hidden;
+  height: 0;
+  opacity: 0;
+  transition: height 0.2s ease, opacity 0.2s ease;
+}
+
+.price {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #E37933;
+  margin: 10px 0;
+}
