@@ -8,8 +8,8 @@ function Dish({ dish }) {
   const imageRef = useRef(null);
   const detailsRef = useRef(null);
 
-  // Putanja slike
-  const imagePath = `/src/assets/Id${dish.id}a.png`;
+  // Putanja slike — sada iz public/
+  const imagePath = `/Id${dish.id}a.png`;
 
   // Provera da li slika postoji
   const imageExists = (() => {
@@ -22,29 +22,48 @@ function Dish({ dish }) {
 
   const toggleExpand = () => {
 
-  // 1) ROTACIJA
-  if (!expanded) {
-  gsap.to(imageRef.current, {
-    rotation: "+=360",
-    duration: 1,
-    ease: "linear",
-    overwrite: "auto",
-    onComplete: () => {
+    // 1) ROTACIJA
+    if (!expanded) {
+      gsap.to(imageRef.current, {
+        rotation: "+=360",
+        duration: 1,
+        ease: "linear",
+        overwrite: "auto",
+        onComplete: () => {
+          gsap.to(detailsRef.current, {
+            height: "auto",
+            opacity: 1,
+            duration: 0.6,
+            ease: "back.out(1.7)"
+          });
+        }
+      });
+    } else {
+      gsap.to(imageRef.current, {
+        rotation: "-=360",
+        duration: 1,
+        ease: "linear",
+        overwrite: "auto",
+        onComplete: () => {
+          gsap.to(detailsRef.current, {
+            height: 0,
+            opacity: 0,
+            duration: 0.6,
+            ease: "back.out(1.7)"
+          });
+        }
+      });
+    }
+
+    // 2) EXPAND / COLLAPSE
+    if (!expanded) {
       gsap.to(detailsRef.current, {
         height: "auto",
         opacity: 1,
         duration: 0.6,
         ease: "back.out(1.7)"
       });
-    }
-  });
-} else {
-  gsap.to(imageRef.current, {
-    rotation: "-=360",
-    duration: 1,
-    ease: "linear",
-    overwrite: "auto",
-    onComplete: () => {
+    } else {
       gsap.to(detailsRef.current, {
         height: 0,
         opacity: 0,
@@ -52,36 +71,10 @@ function Dish({ dish }) {
         ease: "back.out(1.7)"
       });
     }
-  });
-}
 
-
-  // 2) EXPAND / COLLAPSE
-  if (!expanded) {
-    // OTVARANJE
-    gsap.to(detailsRef.current, {
-      height: "auto",
-      opacity: 1,
-      duration: 0.6,
-      ease: "back.out(1.7)"
-    });
-  } else {
-    // ZATVARANJE
-    gsap.to(detailsRef.current, {
-      height: 0,
-      opacity: 0,
-      duration: 0.6,
-      ease: "back.out(1.7)"
-    });
-  }
-
-  // 3) TEK NA KRAJU PROMENI STATE
-  setExpanded(!expanded);
-};
-
-  
-
-
+    // 3) TEK NA KRAJU PROMENI STATE
+    setExpanded(!expanded);
+  };
 
   return (
     <div ref={cardRef} className={styles.card} onClick={toggleExpand}>
